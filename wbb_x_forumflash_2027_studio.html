@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WBB × ForumFlash 2027 — English Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F4F1EA',
+            ink: '#111111',
+            crimson: '#C8102E',
+            acid: '#A3E635',
+            cobalt: '#1D4ED8',
+          },
+          fontFamily: {
+            display: ['Syne', 'Space Grotesk', 'sans-serif'],
+            sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      background-color: #F4F1EA;
+      background-image: radial-gradient(#1111111a 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #111111;
+    }
+    .zine-card {
+      border: 2.5px solid #111111;
+      box-shadow: 5px 5px 0px #111111;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .zine-card:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 6px 6px 0px #111111;
+    }
+    .zine-btn {
+      border: 2px solid #111111;
+      box-shadow: 3px 3px 0px #111111;
+      transition: all 0.12s ease;
+    }
+    .zine-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #111111;
+    }
+    .zine-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #111111;
+    }
+    .task-done {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-16">
+
+  <!-- TOP BAR -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b-2 border-ink">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-crimson text-white font-display font-extrabold text-lg border-2 border-ink shadow-[2px_2px_0_#111]">✦</span>
+        <div>
+          <h1 class="font-display font-extrabold text-base sm:text-lg leading-tight tracking-tight">WBB × FORUMFLASH 2027</h1>
+          <p class="font-mono text-[10px] sm:text-[11px] font-bold text-ink/70 uppercase tracking-wider">English Studio • Văn hóa đối ngoại</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="https://www.forumflashstudy.com/home" target="_blank" rel="noopener noreferrer"
+           class="zine-btn bg-acid text-ink font-mono text-xs font-bold px-3 py-1.5 rounded-lg">
+          ForumFlash ↗
+        </a>
+        <a href="#games-section"
+           class="zine-btn bg-white text-ink font-mono text-xs font-bold px-3 py-1.5 rounded-lg">
+          🎮 Mini-Game
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pt-6 space-y-8">
+
+    <!-- HERO POSTER -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+      <div class="lg:col-span-8 zine-card bg-crimson text-white rounded-3xl p-6 sm:p-8 relative overflow-hidden flex flex-col justify-between">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="font-mono text-[11px] font-bold bg-acid text-ink border-2 border-ink px-2.5 py-0.5 rounded-full">01/01 — 31/12/2027</span>
+          <span class="font-mono text-[11px] font-bold bg-white text-ink border-2 border-ink px-2.5 py-0.5 rounded-full">A2 → B1 VỮNG (HƯỚNG B2)</span>
+        </div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl leading-[1.05] tracking-tight mb-4">
+          Học We Bare Bears<br/>
+          <span class="text-acid">nói được, viết được</span><br/>
+          suốt 365 ngày.
+        </h2>
+        <p class="text-sm sm:text-base text-white/90 max-w-xl leading-relaxed">
+          Mở bất kỳ ngày nào trong năm là thấy <strong>trọn bộ từng phút học</strong>, bài <strong>ForumFlash</strong>, link mở thẳng <strong>YouTube We Bare Bears</strong> và mẹo chống áp lực. Bận? Bấm <strong>😴 Không học</strong> để tự động đẩy lịch mượt mà!
+        </p>
+        <div class="absolute -right-6 -bottom-6 text-[130px] leading-none text-white/15 pointer-events-none select-none font-display">✦</div>
+      </div>
+
+      <!-- STATS & QUICK INFO -->
+      <div class="lg:col-span-4 flex flex-col gap-4">
+        <div class="zine-card bg-white rounded-3xl p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-xs font-bold uppercase text-ink/60">Tiến độ 2027</span>
+              <span id="stat-percent" class="font-mono text-xs font-bold bg-acid border border-ink px-2 py-0.5 rounded-full">0%</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="stat-done" class="font-display font-extrabold text-4xl">0</span>
+              <span class="font-mono text-sm font-bold text-ink/60">/ 365 ngày</span>
+            </div>
+            <div class="w-full h-3.5 bg-paper border-2 border-ink rounded-full overflow-hidden mt-3">
+              <div id="stat-bar" class="h-full bg-cobalt transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t-2 border-ink/10 text-xs">
+            <div class="bg-amber-200 border-2 border-ink rounded-xl p-2">
+              <div class="font-mono font-bold text-[10px]">T05 • ÔN THI</div>
+              <div class="font-bold">20–25p nhẹ nhàng</div>
+            </div>
+            <div class="bg-crimson/15 border-2 border-ink rounded-xl p-2">
+              <div class="font-mono font-bold text-[10px]">T06 • NVQS</div>
+              <div class="font-bold">15p lúc 7–8h tối</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONTH SELECTOR & 365-DAY ALL-IN-ONE PLANNER -->
+    <section id="planner-section" class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider bg-ink text-acid px-2 py-0.5 rounded">Lịch All-in-One 365 Ngày</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl mt-1">Chọn tháng & bấm vào từng ngày</h2>
+        </div>
+        <span class="font-mono text-xs font-bold text-ink/70">Đủ 12 tháng • Tự động đẩy lịch khi nghỉ</span>
+      </div>
+
+      <!-- Month Tabs -->
+      <div id="month-selector" class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Active Month Banner -->
+      <div id="month-banner" class="zine-card bg-white rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Reschedule Info Banner -->
+      <div id="reschedule-banner" class="hidden p-3.5 rounded-xl border-2 border-ink bg-amber-200 flex flex-wrap items-center justify-between gap-2 shadow-[3px_3px_0_#111]">
+        <div class="text-xs sm:text-sm font-bold flex items-center gap-2">
+          <span>⚡</span>
+          <span id="reschedule-info">Bạn đang có 0 ngày nghỉ — lịch đã tự động đẩy mượt sang các ngày tiếp theo!</span>
+        </div>
+        <button onclick="resetSkippedDays()" class="zine-btn bg-white text-ink font-mono text-xs font-bold px-3 py-1.5 rounded-lg">
+          ↺ Khôi phục lịch gốc
+        </button>
+      </div>
+
+      <!-- Days List -->
+      <div id="days-365-list" class="space-y-3">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- MINI-GAMES SECTION -->
+    <section id="games-section" class="pt-4 space-y-4">
+      <div>
+        <span class="font-mono text-[11px] font-bold uppercase tracking-wider bg-cobalt text-white px-2 py-0.5 rounded border border-ink">Chơi để nhớ lâu</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl mt-1">Khu vực Mini-Game & Phản xạ nói</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- GAME 1: reCAPTCHA English -->
+        <div class="zine-card bg-white rounded-3xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="bg-cobalt text-white border-2 border-ink rounded-xl p-3 flex-1">
+                <p class="font-mono text-[10px] uppercase opacity-90">Chọn tất cả ô chứa:</p>
+                <p class="font-display font-bold text-base sm:text-lg leading-tight">Cụm từ dùng để NÊU Ý KIẾN</p>
+              </div>
+              <button onclick="renderCaptcha()" class="zine-btn bg-paper p-2.5 rounded-xl font-bold text-sm" title="Đổi câu mới">↻</button>
+            </div>
+            <div id="captcha-grid" class="grid grid-cols-3 gap-2 mb-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span id="captcha-msg" class="text-xs font-bold text-ink/80">Chọn đúng rồi bấm Xác nhận!</span>
+            <button onclick="checkCaptcha()" class="zine-btn bg-acid text-ink font-display font-bold text-xs px-4 py-2 rounded-xl">
+              Xác nhận
+            </button>
+          </div>
+        </div>
+
+        <!-- GAME 2: Speaking Prompt Generator -->
+        <div class="zine-card bg-ink text-white rounded-3xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs font-bold bg-acid text-ink px-2.5 py-0.5 rounded-full">Speaking Randomizer</span>
+              <span class="font-mono text-xs text-white/60">1–2 phút</span>
+            </div>
+            <div class="bg-white/10 border-2 border-white/30 rounded-2xl p-4 min-h-[120px] flex flex-col justify-center">
+              <p id="prompt-category" class="font-mono text-[11px] text-acid font-bold uppercase mb-1">Văn hóa đối ngoại</p>
+              <p id="prompt-text" class="font-display font-bold text-lg sm:text-xl leading-snug">
+                Tell me about your favorite Vietnamese traditional festival.
+              </p>
+            </div>
+            <div class="mt-3 text-xs text-white/80 bg-white/5 border border-white/20 rounded-xl p-3">
+              <strong>Công thức chống bí ý:</strong> Ý kiến (<em>I think…</em>) → Lý do (<em>because…</em>) → Ví dụ (<em>For example…</em>) → Kết luận (<em>So…</em>)
+            </div>
+          </div>
+          <button onclick="nextSpeakingPrompt()" class="zine-btn bg-crimson text-white font-display font-bold text-sm px-4 py-2.5 rounded-xl mt-4 w-full">
+            ✦ Bốc đề nói mới
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 mt-12 text-center font-mono text-xs text-ink/60">
+    WBB × ForumFlash 2027 Studio • Thiết kế riêng cho hành trình giao tiếp tiếng Anh 2027 ✦
+  </footer>
+
+  <script>
+    const monthConfigs = [
+      { m: 1, name: 'Tháng 1', days: 31, theme: 'Xây lại nền tảng giao tiếp', tag: 'A1 Khởi động', status: 'normal', topic: 'Education & Learning', cefrRange: 'CEFR A1 (Bài 01–07)', ipa: 'Nguyên âm đơn /iː/, /ɪ/, /ʊ/, /uː/, /e/, /ə/', grammarPool: ['01. To be & subject pronouns', '02. Object pronouns', '03. Nouns & plurals', '04. Countable & uncountable', '05. Possessives', '06. This, that, these, those'] },
+      { m: 2, name: 'Tháng 2', days: 28, theme: 'Mô tả & thói quen hằng ngày', tag: 'A1 Vững', status: 'normal', topic: 'Education & Learning', cefrRange: 'CEFR A1 (Bài 08–14)', ipa: 'Nguyên âm đơn /æ/, /ʌ/, /ɑː/, /ɒ/, /ɔː/, /ɜː/', grammarPool: ['07. A, an & the', '08. Some, any, much & many', '09. Adjectives & adverbs', '10. Adverbs of frequency', '11. Prepositions of time & place', '12. Present simple', '13. Like, love & hate + V-ing'] },
+      { m: 3, name: 'Tháng 3', days: 31, theme: 'Hỏi đáp & phản xạ cơ bản', tag: 'Hoàn tất A1', status: 'normal', topic: 'Education & Learning', cefrRange: 'CEFR A1 (Bài 15–22)', ipa: 'Nguyên âm đôi /eɪ/, /aɪ/, /ɔɪ/, /əʊ/, /aʊ/', grammarPool: ['14. Present continuous', '15. Basic word order', '16. Negatives & questions', '17. Wh- questions', '18. There is / There are', '19. Can, could & imperatives'] },
+      { m: 4, name: 'Tháng 4', days: 30, theme: 'Chuyển sang giao tiếp B1', tag: 'A2 Bắt đầu', status: 'normal', topic: 'Housing & Communities', cefrRange: 'CEFR A1 (Bài 23–30)', ipa: 'Phụ âm dễ nhầm /θ/, /ð/, /ʃ/, /ʒ/, /tʃ/, /dʒ/', grammarPool: ['A2-01. Past simple', 'A2-02. Past continuous', 'A2-03. Future with going to', 'A2-04. Future with will'] },
+      { m: 5, name: 'Tháng 5', days: 31, theme: 'Ôn thi trường — Học siêu nhẹ', tag: 'Chế độ Ôn thi', status: 'exam', topic: 'Housing & Communities', cefrRange: 'Ôn tập nhẹ CEFR A1', ipa: 'Ôn nhẹ âm cuối -s/-ed', grammarPool: ['Ôn lại Past simple & câu hỏi', 'Ôn lại Present simple vs Continuous', 'Ôn cụm từ giao tiếp ngắn'] },
+      { m: 6, name: 'Tháng 6', days: 30, theme: 'Học NVQS — Chỉ 15p buổi tối', tag: 'Chế độ NVQS', status: 'nvqs', topic: 'Technology & Digital Life', cefrRange: 'Đọc/nhẩm từ vựng 7–8h tối', ipa: 'Nghe thụ động trước khi ngủ', grammarPool: ['Đọc nhẩm 3 câu mẫu A2', 'Nghe 1 đoạn WBB ngắn', 'Nhẩm câu tự giới thiệu'] },
+      { m: 7, name: 'Tháng 7', days: 31, theme: 'Tăng tốc trở lại sau NVQS', tag: 'A2 Tăng tốc', status: 'normal', topic: 'Technology & Digital Life', cefrRange: 'CEFR A2 (Bài 01–08)', ipa: 'Trọng âm từ & nối âm cơ bản', grammarPool: ['A2-05. Present perfect', 'A2-06. Comparatives & superlatives', 'A2-07. Modals: should, must, have to', 'A2-08. First conditional'] },
+      { m: 8, name: 'Tháng 8', days: 31, theme: 'Nghe ít phụ đề & kể chuyện', tag: 'B1 Khởi động', status: 'normal', topic: 'Culture & Heritage', cefrRange: 'CEFR A2 (Bài 09–16)', ipa: 'Ngữ điệu câu hỏi & nhấn ý', grammarPool: ['B1-01. Narrative tenses', 'B1-02. Used to', 'B1-03. Defining relative clauses', 'B1-04. Present perfect vs Past simple'] },
+      { m: 9, name: 'Tháng 9', days: 30, theme: 'Diễn đạt quan điểm tự nhiên', tag: 'B1 Vững', status: 'normal', topic: 'Culture & Heritage', cefrRange: 'CEFR A2 (Bài 17–24)', ipa: 'Nối âm trong lời nói tự nhiên', grammarPool: ['B1-05. Second conditional', 'B1-06. Passive voice cơ bản', 'B1-07. Reported speech', 'B1-08. Gerunds & infinitives'] },
+      { m: 10, name: 'Tháng 10', days: 31, theme: 'Hội thoại 5–7 phút độc lập', tag: 'B1+', status: 'normal', topic: 'Language & Communication', cefrRange: 'CEFR A2 (Bài 25–32)', ipa: 'Giảm âm (weak forms) & rhythm', grammarPool: ['B1-09. Connectors (Although, However)', 'B1-10. Modals of deduction', 'B1-11. Phrasal verbs thông dụng'] },
+      { m: 11, name: 'Tháng 11', days: 30, theme: 'Thuyết trình & viết mạch lạc', tag: 'B1+ / B2', status: 'normal', topic: 'Language & Communication', cefrRange: 'CEFR A2 (Bài 33–40)', ipa: 'Shadowing video tốc độ thật', grammarPool: ['B1-12. Past perfect', 'B1-13. Third conditional cơ bản', 'B1-14. Question tags'] },
+      { m: 12, name: 'Tháng 12', days: 31, theme: 'Tổng kết & chinh phục 2027', tag: 'Đích 31/12', status: 'normal', topic: 'Ôn tập 5 chủ đề', cefrRange: 'Tổng ôn A1–A2 & chọn B1', ipa: 'Tự tin giao tiếp tự nhiên', grammarPool: ['Tổng ôn A1–A2–B1 qua nói', 'Viết bài 180–220 từ hoàn chỉnh', 'Mock test 4 kỹ năng'] },
+    ];
+
+    const wbbClipsPool = [
+      { title: 'Training With Ice Bear', q: 'We Bare Bears Training With Ice Bear clip' },
+      { title: 'Burrito (Emotional Scene)', q: 'We Bare Bears Burrito episode clip' },
+      { title: 'Tote Life (Eco Shopping)', q: 'We Bare Bears Tote Life clip' },
+      { title: 'Panda\'s Date', q: 'We Bare Bears Panda date clip' },
+      { title: 'Food Truck Business', q: 'We Bare Bears Food Truck clip' },
+      { title: 'Coffee Cave', q: 'We Bare Bears Coffee Cave clip' },
+      { title: 'Chloe & Ice Bear', q: 'We Bare Bears Chloe Ice Bear clip' },
+      { title: 'Baby Bears in Japan', q: 'We Bare Bears Baby Bears clip' },
+    ];
+
+    const captchaSets = [
+      {
+        items: [
+          { text: 'I think that…', ok: true },
+          { text: 'Because of…', ok: false },
+          { text: 'In my opinion,…', ok: true },
+          { text: 'For example,…', ok: false },
+          { text: 'I believe…', ok: true },
+          { text: 'What do you mean?', ok: false },
+        ]
+      },
+      {
+        items: [
+          { text: 'From my point of view,…', ok: true },
+          { text: 'Let me think a second', ok: false },
+          { text: 'I feel that…', ok: true },
+          { text: 'How about you?', ok: false },
+          { text: 'The reason is…', ok: false },
+          { text: 'Personally, I think…', ok: true },
+        ]
+      }
+    ];
+    let currentCaptchaIdx = 0;
+    let selectedCaptcha = new Set();
+
+    const speakingPrompts = [
+      { cat: 'Văn hóa đối ngoại', q: 'Tell me about your favorite Vietnamese traditional festival.' },
+      { cat: 'Đời sống ký túc xá', q: 'What do you like and dislike about living in a dormitory?' },
+      { cat: 'Học tập', q: 'Why do you think learning English is important for your major?' },
+      { cat: 'We Bare Bears', q: 'Which bear (Grizz, Panda, or Ice Bear) is most like you? Why?' },
+      { cat: 'Công nghệ', q: 'How do you use your phone or AI to study English?' },
+      { cat: 'Cuối tuần', q: 'Describe your perfect relaxing weekend in Hanoi.' },
+    ];
+    let promptIdx = 0;
+
+    const dayNamesVN = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    let selectedMonth = 1;
+    let completedDays = new Set();
+    let skippedDays = new Set();
+    let expandedDays = new Set(['01/01']);
+
+    function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+    const allDates2027 = [];
+    for (let m = 1; m <= 12; m++) {
+      const cfg = monthConfigs[m - 1];
+      for (let d = 1; d <= cfg.days; d++) {
+        const dow = new Date(2027, m - 1, d).getDay();
+        allDates2027.push({ m, d, dow, key: `${pad2(d)}/${pad2(m)}` });
+      }
+    }
+
+    function computeRescheduledMap() {
+      const map = {};
+      const originalLessons = allDates2027.filter(x => x.dow !== 0);
+      let lessonCursor = 0;
+
+      for (let i = 0; i < allDates2027.length; i++) {
+        const cur = allDates2027[i];
+        if (cur.dow === 0) {
+          map[cur.key] = { type: 'sunday', sourceDate: cur };
+        } else if (skippedDays.has(cur.key)) {
+          map[cur.key] = { type: 'skipped', sourceDate: cur };
+        } else {
+          const lessonSource = originalLessons[lessonCursor] || cur;
+          const isShifted = lessonSource.key !== cur.key;
+          map[cur.key] = {
+            type: 'study',
+            sourceDate: lessonSource,
+            isShifted,
+            shiftedFrom: lessonSource.key
+          };
+          lessonCursor++;
+        }
+      }
+      return map;
+    }
+
+    function getDailyPlan(m, d, overrideKey) {
+      const cfg = monthConfigs[m - 1];
+      const dateObj = new Date(2027, m - 1, d);
+      const dow = dateObj.getDay();
+      const key = overrideKey || `${pad2(d)}/${pad2(m)}`;
+      const isSunday = dow === 0;
+      const gIdx = (d - 1) % cfg.grammarPool.length;
+      const clip = wbbClipsPool[(m + d) % wbbClipsPool.length];
+      const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(clip.q)}`;
+
+      if (isSunday) {
+        return {
+          summaryTag: 'Chủ nhật • Nghỉ',
+          clip, ytUrl,
+          blocks: [
+            { title: 'Nghỉ ngơi & nạp pin', time: 'Tùy thích', detail: 'Không áp lực học bài! Bạn chỉ cần xem 1 tập We Bare Bears phụ đề tiếng Anh hoặc nghe nhạc tiếng Anh giải trí.' }
+          ]
+        };
+      }
+
+      if (cfg.status === 'nvqs') {
+        return {
+          summaryTag: 'NVQS • 15 phút (7–8h tối)',
+          clip, ytUrl,
+          blocks: [
+            { title: '1. ForumFlash (Trên điện thoại)', time: '5 phút', detail: `Mở nhanh thẻ từ chủ đề ${cfg.topic}, chỉ đọc lướt và nhẩm 3–5 từ.` },
+            { title: '2. Nghe We Bare Bears trước ngủ', time: '7 phút', detail: `Xem hoặc nghe đoạn "${clip.title}" — hiểu ý chính là đủ, không cần ghi chép.` },
+            { title: '3. Tự nhẩm 2 câu', time: '3 phút', detail: `Tự nhẩm 2 câu ngắn dùng cấu trúc: ${cfg.grammarPool[gIdx]}.` }
+          ]
+        };
+      }
+
+      if (cfg.status === 'exam') {
+        return {
+          summaryTag: 'Ôn thi • 25 phút nhẹ',
+          clip, ytUrl,
+          blocks: [
+            { title: '1. Ôn nhẹ ForumFlash', time: '10 phút', detail: `Học/ôn nhanh bài: ${cfg.grammarPool[gIdx]} (ưu tiên buổi sáng hoặc trưa khi chưa mệt).` },
+            { title: '2. We Bare Bears Active Listening', time: '10 phút', detail: `Xem đoạn "${clip.title}" (1 lần không sub, 1 lần sub Anh), chọn 3 cụm từ hay.` },
+            { title: '3. Nói nhanh 1 phút', time: '5 phút', detail: 'Ghi âm 3–4 câu về ngày hôm nay. Xong là nghỉ ôn thi trường!' }
+          ]
+        };
+      }
+
+      return {
+        summaryTag: `${dayNamesVN[dow]} • 90 phút`,
+        clip, ytUrl,
+        blocks: [
+          { title: '1. ForumFlash (Nền tảng)', time: '20 phút', detail: `Học bài <strong>${cfg.grammarPool[gIdx]}</strong> hoặc thẻ ${cfg.cefrRange}. Tự đặt 3 câu về cuộc sống của chính bạn.` },
+          { title: '2. Từ vựng chủ đề', time: '10 phút', detail: `Chủ đề <strong>${cfg.topic}</strong>: ôn 5–8 cụm từ quan trọng kèm ví dụ.` },
+          { title: '3. We Bare Bears (7 bước rút gọn)', time: '20 phút', detail: `Đoạn <strong>"${clip.title}"</strong>: nghe không sub (5p) → bật sub Anh (5p) → chọn 5 cụm hữu ích (5p) → tự tóm tắt lại ý chính (5p).` },
+          { title: '4. IPA & Shadowing', time: '15 phút', detail: `Luyện <strong>${cfg.ipa}</strong>. Nhại lại 5 câu thoại trong video và ghi âm so sánh.` },
+          { title: '5. Speaking / Writing (Đầu ra)', time: '20 phút', detail: 'Nói 2–3 phút theo công thức (Ý kiến → Lý do → Ví dụ → Kết luận) HOẶC viết 80–120 từ không dịch từng chữ từ Google.' },
+          { title: '6. Sửa lỗi & tổng kết', time: '5 phút', detail: 'Ghi lại đúng 3 lỗi lớn nhất hôm nay để ngày mai tránh lặp lại.' }
+        ]
+      };
+    }
+
+    function updateHeroStats() {
+      const done = completedDays.size;
+      const pct = Math.round((done / 365) * 100);
+      document.getElementById('stat-done').textContent = done;
+      document.getElementById('stat-percent').textContent = pct + '%';
+      document.getElementById('stat-bar').style.width = pct + '%';
+    }
+
+    function renderMonthSelector() {
+      const el = document.getElementById('month-selector');
+      el.innerHTML = monthConfigs.map(cfg => {
+        const active = cfg.m === selectedMonth;
+        let cls = active ? 'bg-ink text-acid' : 'bg-white text-ink hover:bg-acid/40';
+        if (!active && cfg.status === 'exam') cls = 'bg-amber-200 text-ink';
+        if (!active && cfg.status === 'nvqs') cls = 'bg-crimson/15 text-crimson';
+        return `
+          <button onclick="selectMonth(${cfg.m})"
+            class="shrink-0 zine-btn font-mono text-xs font-bold px-3.5 py-2 rounded-xl ${cls}">
+            T${pad2(cfg.m)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectMonth(m) {
+      selectedMonth = m;
+      renderMonthSelector();
+      render365Days();
+    }
+
+    function toggleDayExpand(key) {
+      if (expandedDays.has(key)) expandedDays.delete(key);
+      else expandedDays.add(key);
+      render365Days();
+    }
+
+    function toggleDayDone(key, e) {
+      e.stopPropagation();
+      if (completedDays.has(key)) completedDays.delete(key);
+      else {
+        completedDays.add(key);
+        skippedDays.delete(key);
+      }
+      updateHeroStats();
+      render365Days();
+    }
+
+    function toggleDaySkipped(key, e) {
+      e.stopPropagation();
+      if (skippedDays.has(key)) skippedDays.delete(key);
+      else {
+        skippedDays.add(key);
+        completedDays.delete(key);
+      }
+      updateHeroStats();
+      render365Days();
+    }
+
+    function resetSkippedDays() {
+      skippedDays.clear();
+      updateHeroStats();
+      render365Days();
+    }
+
+    function render365Days() {
+      const cfg = monthConfigs[selectedMonth - 1];
+      const scheduleMap = computeRescheduledMap();
+
+      const resBanner = document.getElementById('reschedule-banner');
+      if (skippedDays.size > 0) {
+        resBanner.classList.remove('hidden');
+        document.getElementById('reschedule-info').textContent =
+          `Bạn đang đánh dấu ${skippedDays.size} ngày không học — toàn bộ bài phía sau đã được đẩy lùi mượt sang ngày học kế tiếp (không bị dồn cục)!`;
+      } else {
+        resBanner.classList.add('hidden');
+      }
+
+      let badgeClass = 'bg-acid text-ink';
+      if (cfg.status === 'exam') badgeClass = 'bg-amber-300 text-ink';
+      if (cfg.status === 'nvqs') badgeClass = 'bg-crimson text-white';
+
+      document.getElementById('month-banner').innerHTML = `
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="font-display text-xl sm:text-2xl font-bold">${cfg.name}/2027 — ${cfg.theme}</h3>
+            <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 border-2 border-ink rounded-full ${badgeClass}">${cfg.tag}</span>
+          </div>
+          <p class="text-xs text-ink/75 mt-1">Chủ đề: <strong>${cfg.topic}</strong> • ${cfg.cefrRange} • IPA: ${cfg.ipa}</p>
+        </div>
+        <span class="font-mono text-xs font-bold bg-paper border-2 border-ink px-2.5 py-1 rounded-lg">${cfg.days} ngày</span>
+      `;
+
+      const container = document.getElementById('days-365-list');
+      let html = '';
+      for (let d = 1; d <= cfg.days; d++) {
+        const curKey = `${pad2(d)}/${pad2(selectedMonth)}`;
+        const slot = scheduleMap[curKey];
+        const isSkipped = slot.type === 'skipped';
+        const isSunday = slot.type === 'sunday';
+
+        const src = slot.sourceDate;
+        const plan = getDailyPlan(src.m, src.d, curKey);
+        const done = completedDays.has(curKey);
+        const isOpen = expandedDays.has(curKey);
+
+        let cardBg = 'bg-white';
+        if (done) cardBg = 'bg-acid/30';
+        if (isSkipped) cardBg = 'bg-zinc-200/90';
+
+        html += `
+          <div class="border-2 border-ink rounded-2xl overflow-hidden transition-all shadow-[3px_3px_0px_#111] ${cardBg}">
+            <div onclick="toggleDayExpand('${curKey}')" class="cursor-pointer p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2.5 hover:bg-paper/60">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <button onclick="toggleDayDone('${curKey}', event)" title="Đánh dấu hoàn thành"
+                  class="shrink-0 w-7 h-7 rounded-lg border-2 border-ink flex items-center justify-center text-sm font-bold transition-colors ${done ? 'bg-ink text-acid' : 'bg-white hover:bg-acid'}">
+                  ${done ? '✓' : ''}
+                </button>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <span class="font-display font-bold text-base sm:text-lg ${done || isSkipped ? 'task-done' : ''}">${curKey}/2027</span>
+                    <span class="font-mono text-[11px] px-2 py-0.5 border border-ink rounded-full bg-paper font-bold">${isSkipped ? 'Đã nghỉ • Đẩy lịch' : plan.summaryTag}</span>
+                    ${slot.isShifted && !isSkipped ? `<span class="font-mono text-[10px] px-2 py-0.5 border border-ink rounded-full bg-amber-300 font-bold">↳ Bài từ ${slot.shiftedFrom}</span>` : ''}
+                  </div>
+                  <p class="text-xs text-ink/75 truncate mt-0.5">
+                    ${isSkipped
+                      ? 'Bạn đã nghỉ ngày này — bài học đã tự động đẩy sang ngày học kế tiếp!'
+                      : isSunday
+                        ? 'Nghỉ ngơi / Giải trí tiếng Anh tự nhiên'
+                        : plan.blocks[0].title}
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${!isSunday ? `
+                  <button onclick="toggleDaySkipped('${curKey}', event)" title="Bận không học được? Bấm để tự đẩy lịch!"
+                    class="font-mono text-[11px] font-bold border-2 border-ink px-2.5 py-1 rounded-lg transition-all ${isSkipped ? 'bg-crimson text-white' : 'bg-white hover:bg-amber-200'}">
+                    ${isSkipped ? '↺ Học lại' : '😴 Không học'}
+                  </button>
+                ` : ''}
+                <span class="font-mono text-[11px] font-bold border-2 border-ink px-2.5 py-1 rounded-lg bg-paper">
+                  ${isOpen ? '▲ Đóng' : '▼ Chi tiết'}
+                </span>
+              </div>
+            </div>
+
+            ${isOpen && !isSkipped ? `
+              <div class="border-t-2 border-ink bg-paper/70 p-4 space-y-3">
+                ${slot.isShifted ? `
+                  <div class="text-xs font-bold bg-amber-200 border-2 border-ink rounded-lg p-2.5">
+                    ⚡ Lịch tự động đẩy: Hôm nay (${curKey}) bạn học bài của ngày <strong>${slot.shiftedFrom}</strong> để không bị dồn bài!
+                  </div>
+                ` : ''}
+                <div class="space-y-2">
+                  ${plan.blocks.map(b => `
+                    <div class="bg-white border-2 border-ink rounded-xl p-3 shadow-[2px_2px_0px_#111]">
+                      <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                        <strong class="font-display text-sm">${b.title}</strong>
+                        <span class="font-mono text-[11px] bg-acid border border-ink px-2 py-0.5 rounded-full font-bold">${b.time}</span>
+                      </div>
+                      <p class="text-xs text-ink/85 leading-relaxed">${b.detail}</p>
+                    </div>
+                  `).join('')}
+                </div>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <a href="https://www.forumflashstudy.com/home" target="_blank" rel="noopener noreferrer"
+                     class="zine-btn bg-ink text-acid font-display font-bold text-xs px-3.5 py-2 rounded-xl">
+                    🔗 Mở ForumFlash học bài ngay ↗
+                  </a>
+                  <a href="${plan.ytUrl}" target="_blank" rel="noopener noreferrer"
+                     class="zine-btn bg-crimson text-white font-display font-bold text-xs px-3.5 py-2 rounded-xl">
+                    ▶ Mở YouTube: ${plan.clip.title} ↗
+                  </a>
+                </div>
+              </div>
+            ` : isOpen && isSkipped ? `
+              <div class="border-t-2 border-ink bg-zinc-100 p-4 text-xs text-ink/80">
+                Ngày <strong>${curKey}</strong> đã được đánh dấu <strong>Không học</strong>. Toàn bộ bài học đã được tự động dời sang ngày học tiếp theo (giữ nguyên Chủ nhật nghỉ ngơi). Nếu đổi ý, bấm <strong>"↺ Học lại"</strong> ở trên!
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderCaptcha() {
+      selectedCaptcha.clear();
+      const set = captchaSets[currentCaptchaIdx % captchaSets.length];
+      currentCaptchaIdx++;
+      document.getElementById('captcha-msg').textContent = 'Chọn đúng 3 ô nêu ý kiến!';
+      document.getElementById('captcha-grid').innerHTML = set.items.map((item, idx) => `
+        <button onclick="toggleCaptchaItem(${idx}, this)" data-ok="${item.ok}"
+          class="captcha-tile border-2 border-ink rounded-xl p-2.5 text-xs font-bold bg-paper hover:bg-acid/40 transition-all text-center min-h-[60px] flex items-center justify-center">
+          ${item.text}
+        </button>
+      `).join('');
+    }
+
+    function toggleCaptchaItem(idx, btn) {
+      if (selectedCaptcha.has(idx)) {
+        selectedCaptcha.delete(idx);
+        btn.classList.remove('bg-acid', 'scale-95');
+        btn.classList.add('bg-paper');
+      } else {
+        selectedCaptcha.add(idx);
+        btn.classList.add('bg-acid', 'scale-95');
+        btn.classList.remove('bg-paper');
+      }
+    }
+
+    function checkCaptcha() {
+      const tiles = document.querySelectorAll('.captcha-tile');
+      let allCorrect = true;
+      tiles.forEach((tile, idx) => {
+        const isOk = tile.dataset.ok === 'true';
+        const isPicked = selectedCaptcha.has(idx);
+        if (isOk !== isPicked) allCorrect = false;
+      });
+      const msg = document.getElementById('captcha-msg');
+      if (allCorrect) {
+        msg.textContent = '✓ Chính xác! Bạn phản xạ cực chuẩn!';
+        msg.className = 'text-xs font-bold text-emerald-700';
+      } else {
+        msg.textContent = '✗ Chưa đúng hết, thử lại nha!';
+        msg.className = 'text-xs font-bold text-crimson';
+      }
+    }
+
+    function nextSpeakingPrompt() {
+      promptIdx = (promptIdx + 1) % speakingPrompts.length;
+      const p = speakingPrompts[promptIdx];
+      document.getElementById('prompt-category').textContent = p.cat;
+      document.getElementById('prompt-text').textContent = p.q;
+    }
+
+    window.onload = function () {
+      updateHeroStats();
+      renderMonthSelector();
+      render365Days();
+      renderCaptcha();
+    };
+  </script>
+</body>
+</html>
